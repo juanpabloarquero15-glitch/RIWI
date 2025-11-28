@@ -1,0 +1,64 @@
+# Definir un diccionario para almacenar los datos
+datos = {}
+
+def crear():
+    print("Crear nuevo registro")
+    nombre = input("Ingrese el nombre: ")
+    edad = input("Ingrese la edad: ")
+    datos[nombre] = edad
+    print("Registro creado con éxito!")
+
+def leer():
+    print("Leer registros")
+    if datos:
+        for nombre, edad in datos.items():
+            print(f"Nombre: {nombre}, Edad: {edad}")
+    else:
+        print("No hay registros")
+
+def actualizar():
+    print("Actualizar registro")
+    nombre = input("Ingrese el nombre del registro a actualizar: ")
+    if nombre in datos:
+        edad = input("Ingrese la nueva edad: ")
+        datos[nombre] = edad
+        print("Registro actualizado con éxito!")
+    else:
+        print("Registro no encontrado")
+
+def eliminar():
+    print("Eliminar registro")
+    nombre = input("Ingrese el nombre del registro a eliminar: ")
+    if nombre in datos:
+        del datos[nombre]
+        print("Registro eliminado con éxito!")
+    else:
+        print("Registro no encontrado")
+
+def main():
+    while True:
+        print("\nMenú de opciones:")
+        print("1. Crear registro")
+        print("2. Leer registros")
+        print("3. Actualizar registro")
+        print("4. Eliminar registro")
+        print("5. Salir")
+        
+        opcion = input("Ingrese su opción: ")
+        
+        if opcion == "1":
+            crear()
+        elif opcion == "2":
+            leer()
+        elif opcion == "3":
+            actualizar()
+        elif opcion == "4":
+            eliminar()
+        elif opcion == "5":
+            print("Hasta luego!")
+            break
+        else:
+            print("Opción no válida. Intente de nuevo.")
+
+# Llamar a la función principal
+main()
